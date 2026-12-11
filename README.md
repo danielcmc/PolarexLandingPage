@@ -27,6 +27,8 @@ npm run preview # Serve the production build locally
 
 The workflow uses GitHub's built-in deployment token; no custom secrets, `gh-pages` branch, or committed build files are required. See [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Vite's GitHub Pages guide](https://vite.dev/guide/static-deploy.html#github-pages).
 
+Place website verification files, including the OpenAI business profile HTML file, in `public/`. Vite copies them unchanged to the root of `dist/`, making them available at `https://getpolarex.com/<filename>` after deployment. Keep the downloaded filename and contents unchanged; an extra HTML file in the repository root is not included in the production build.
+
 `vite.config.js` sets `base: '/'` because the custom domain serves the site at its root. Styles, JavaScript, and images load from `/assets/`. After building, preview at http://localhost:4173/.
 
 The canonical and social-sharing URLs in `index.html` point to `getpolarex.com`. If you change the custom domain, update those URLs and the Pages setting. Custom GitHub Actions deployments do not require a `CNAME` file; GitHub stores the custom domain in the repository's Pages settings. See [GitHub's custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
